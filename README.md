@@ -1,0 +1,189 @@
+# HERO GmbH – Karriereseite Mechatroniker (m/w/d)
+
+Recruiting-Landingpage der **HERO GmbH**, Sigmaringendorf-Laucherthal.
+Ausgeschriebene Stelle: **Mechatroniker (m/w/d) für Automation, Anlagen- und
+Maschinenbau** – und ausschließlich diese eine. Keine weiteren Positionen,
+keine Initiativbewerbung, keine Links auf andere Vakanzen.
+
+Aufbau und Sektionen 1:1 wie die ALWA-Seite (`saviold.github.io/alwa-gmbh`):
+Topbar → Hero → Trust-Band → Stelle → Warum HERO → Ablauf → Mid-CTA →
+Bewerbung (Vorfilterung) → FAQ → Footer, plus Sticky-CTA auf dem Handy.
+
+## Inhalt
+
+- `index.html` – die komplette Seite (self-contained, kein Build-Schritt)
+- `bilder/` – Logo, Hero-Foto, Favicon, Teaser-Bild (alles von hero-hpi.de)
+- `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
+
+## Live schalten (GitHub Pages)
+
+1. Repo → **Settings → Pages** → Source: **Deploy from a branch**,
+   Branch: `main` / `/ (root)` → Save
+2. Nach 1–2 Minuten erreichbar unter `https://saviold.github.io/Hero-GmbH/`
+
+## CI
+
+Farben und Schriften stecken **ausschließlich** im `:root`-Block oben in
+`index.html`.
+
+| Variable | Wert | Herkunft |
+|----------|------|----------|
+| `--brand` | `#0074bf` | HERO-Blau, direkt aus dem Original-Logo ausgelesen |
+| `--brand-700` / `--brand-dark` | `#005d92` | Hover-Blau von hero-hpi.de |
+| `--brand-light` | `#85bde0` | helles Blau aus dem Logo (auf dunklen Flächen) |
+| `--brand-900` | `#1c2833` | Blaugrau dunkel – Überschriften, Hero, Footer |
+| `--bg-soft` / `--panel-2` | `#f2f5f8` / `#e3e9ef` | helle Blaugrau-Flächen |
+| `--f-display` / `--f-body` | Jost | hero-hpi.de nutzt **Futura PT** (Adobe Fonts, lizenzpflichtig). Jost ist die freie, geometrische Futura-Interpretation. Liegt eine Futura-Lizenz vor: eine Zeile. |
+
+Das Original-Logo (`bilder/hero-logo.png`) hat einen weißen Hintergrund. Es
+steht deshalb in Hero und Footer auf einer weißen Fläche – unverändert, nicht
+eingefärbt, nicht verzerrt. Die Topbar ist weiß.
+
+## Stelle und Texte
+
+Quelle für Aufgaben, Profil und Benefits ist die Stellenbeschreibung vom
+28.11.2026 (PDF). Firmenangaben (Gründung 1987, Leistungen, Adresse, Telefon,
+E-Mail, Impressum/Datenschutz) stammen von hero-hpi.de.
+
+Bewusst **nicht** behauptet, weil weder im PDF noch auf der Website angegeben:
+Vollzeit, unbefristet, Gehaltsangaben, Schichtmodell, Reisetätigkeit.
+
+Der Block **„Das setzen wir voraus"** in der Stellenkarte enthält exakt die
+drei Pflichtkriterien, die das Formular prüft – die Anzeige verlangt also
+nichts anderes als das Screening.
+
+## Vorfilterung (Screening)
+
+Fünf Fragen, **eine pro Schritt**, danach die Kontaktdaten (6 Schritte).
+Pflichtfragen zuerst, damit ein K.-o. so früh wie möglich greift.
+
+| # | Feld | Frage | Kategorie | Erfüllt bei |
+|---|------|-------|-----------|-------------|
+| 1 | `ausbildung` | Abgeschlossene Ausbildung? | **Pflicht** | Ausbildung z. B. in Mechatronik, Elektrik, Elektronik, Elektromechanik |
+| 2 | `sps_awl` | SPS – auch in AWL? | **Pflicht** | SPS-Programmierung inkl. AWL (PDF: „AWL-Kenntnisse notwendig") |
+| 3 | `fuehrerschein` | Führerschein Klasse B? | **Pflicht** | Ja |
+| 4 | `sps_erfahrung` | Wie lange SPS-Programmierer? | optional | 3 Jahre oder länger (PDF: „idealerweise") |
+| 5 | `eplan` | Schaltpläne in EPLAN? | optional | liest **und** erstellt selbst |
+
+**Logik**
+
+- **Pflichtfrage nicht erfüllt** → Bewerbung endet sofort mit freundlichem
+  Abschlusshinweis. Keine weiteren Schritte, **nichts geht an die Lead
+  Table**, keine anderen Stellen.
+- **Optionale Frage nicht erfüllt** → Bewerber kommt normal weiter. Die
+  Antwort wird übertragen und als „nicht erfüllt" markiert – direkt am Wert
+  (`"1 bis 3 Jahre (nicht erfüllt)"`) und zusammengefasst im Feld
+  `nicht_erfuellt`.
+
+Konfiguration im `<script>` am Seitenende:
+
+```js
+var QUESTIONS = [
+  { field:"ausbildung", label:"Ausbildung (Elektro/Mechatronik)", pflicht:true },
+  …
+];
+```
+
+Eine Frage umstellen: `pflicht:true/false`. Welche Antwort als „erfüllt"
+gilt, steht am Radio-Input als `data-ok="1"`. Falls AWL als K.-o. zu streng
+filtert: bei `sps_awl` einfach `pflicht:false` setzen.
+
+Nicht abgefragt: Englisch und Soft Skills (stehen in der Stellenkarte, sind
+aber kein sinnvoller Klick-Filter). Nur berufsbezogene Kriterien – keine
+Fragen zu Alter, Herkunft, Gesundheit, Religion oder Familienstand (AGG).
+**Kein Lebenslauf-Upload, keine Dateianhänge.**
+
+## Mobile Laufruhe
+
+Beim Schrittwechsel passiert ausschließlich ein Klassenwechsel. **Kein**
+`window.scrollTo`, **kein** `scrollIntoView`, **kein** `focus()`, kein
+Reload, kein Hash-Sprung. Die Schritte blenden nur über die Deckkraft ein
+(keine Verschiebung). Der Formularcontainer hat eine feste Mindesthöhe
+(`--form-min: 480px`, `--form-min-mobile: 488px` = höchster Schritt), die
+auch in der Mobile-Query gilt – dadurch sind alle Schritte gleich hoch,
+Fortschrittsbalken und Weiter-Button stehen immer an derselben Stelle.
+
+Getestet im Browser (Chromium, Touch-Emulation, echte Tap-Koordinaten ohne
+Auto-Scroll), Weg von Frage 1 bis zur Bestätigung:
+
+| Profil | Viewport | scrollY über alle Schritte | Scroll-Events | Weiter-Button | Karte komplett sichtbar |
+|--------|----------|----------------------------|---------------|---------------|-------------------------|
+| Galaxy S5 | 360 × 640 | konstant | 0 | fix | ja (Unterkante 613 px) |
+| iPhone SE (3. Gen.) | 375 × 667 | konstant | 0 | fix | ja |
+| iPhone 13 | 390 × 664 | konstant | 0 | fix | ja |
+| Pixel 5 | 393 × 727 | konstant | 0 | fix | ja |
+| Galaxy S9+ | 320 × 658 | konstant | 0 | fix | ja |
+| iPhone 15 Pro Max | 430 × 739 | konstant | 0 | fix | ja |
+
+K.-o.-Abbruch bei jeder der drei Pflichtfragen ebenfalls geprüft: Hinweis
+erscheint, keine weiteren Schritte, 0 Webhook-Aufrufe, kein Sprung.
+
+## Lead Table
+
+> **Offen:** Die Webhook-URL der Kachel ist noch nicht eingetragen.
+> In `index.html` ganz oben im `<script>`:
+>
+> ```js
+> var WEBHOOK_URL = "";   // hier die Generic-Webhook-URL der Kachel
+> ```
+>
+> Solange das Feld leer ist, wird **nichts** gesendet; der Bewerber sieht im
+> letzten Schritt einen Fehlerhinweis mit `info@hero-hpi.de`.
+
+Gesendet wird **nur** bei vollständiger, qualifizierter Bewerbung, als JSON
+(`POST`, `Content-Type: application/json`). Bei einem CORS-Problem folgt ein
+zweiter Versuch als `no-cors`/`text/plain`.
+
+Payload – **jedes Feld genau einmal**, Vor- und Nachname getrennt, **kein**
+kombiniertes `name`/`fullname`/`vollstaendiger_name`. So im Browser
+abgefangen (Testeintrag):
+
+```json
+{
+  "vorname": "Max",
+  "nachname": "Mustermann",
+  "telefon": "0151 23456789",
+  "email": "max.mustermann@beispiel.de",
+  "stelle": "Mechatroniker (m/w/d) für Automation, Anlagen- und Maschinenbau",
+  "ausbildung": "Abgeschlossene Ausbildung im Bereich Mechatronik, Elektrik, Elektronik oder Elektromechanik",
+  "sps_awl": "SPS-Programmierung inklusive AWL (z. B. Siemens/Codesys)",
+  "fuehrerschein": "Führerschein Klasse B vorhanden",
+  "sps_erfahrung": "1 bis 3 Jahre (nicht erfüllt)",
+  "eplan": "Liest und erstellt Schaltpläne in EPLAN",
+  "nicht_erfuellt": "3+ Jahre SPS-Berufserfahrung",
+  "datum": "09.12.2026",
+  "datenschutz": "Ja (Einwilligung mit Absenden, Art. 6 Abs. 1 lit. a DSGVO)",
+  "quelle": "Karriere-Landingpage HERO",
+  "seite": "https://saviold.github.io/Hero-GmbH/"
+}
+```
+
+Die Feldnamen folgen der Konvention der bestehenden Lead-Table-Anbindungen
+derselben Agentur (`vorname`, `nachname`, `telefon`, `email` als
+Standardfelder, alles Weitere als Zusatzfelder). Sobald die Kachel-URL da
+ist: Feldnamen gegen die Kachel prüfen und einen Testeintrag senden.
+
+## Bildmaterial
+
+| Datei | Quelle | verwendet für |
+|-------|--------|---------------|
+| `hero-logo.png` | hero-hpi.de (Original-Logo, unverändert) | Topbar, Hero, Footer, JSON-LD |
+| `website-schaltschrank-original.jpg` | hero-hpi.de (Techniker am Schaltschrank) | Original zum Hero-Foto |
+| `hero.jpg` | Zuschnitt daraus, 1600 × 1200 | Hero-Hintergrund |
+| `og.jpg` | Zuschnitt daraus, 1200 × 630 | Vorschaubild beim Teilen |
+| `favicon.png`, `apple-touch-icon.png` | Website-Icon von hero-hpi.de | Browser-Tab, Homescreen |
+
+Laut Impressum von hero-hpi.de stammen Teile der Website-Bilder von Fotolia.
+Für die Meta-Ads (Schritt 2) wird ausschließlich das Bildmaterial verwendet,
+das in `bilder/` hochgeladen wird.
+
+## Noch zu prüfen
+
+- **Webhook-URL** der Lead-Table-Kachel eintragen (siehe oben)
+- **GitHub Pages** aktivieren (siehe oben)
+- Impressum- und Datenschutz-Links zeigen auf hero-hpi.de. Diese Seiten
+  listen in der Seitenleiste auch andere Stellen – rechtlich ist die
+  Verlinkung aber nötig.
+- Analytics-Snippet am Seitenende (`analytics.laendle-digital.com`,
+  `data-website-id="hero_gmbh"`) analog zur Referenzseite – ID bei Bedarf
+  anpassen
