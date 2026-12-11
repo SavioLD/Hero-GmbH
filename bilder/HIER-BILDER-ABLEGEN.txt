@@ -14,7 +14,8 @@ Bereits vorhanden (für die Karriereseite, von hero-hpi.de):
 - hero-logo.png                         Original-Logo
 - website-schaltschrank-original.jpg    Techniker am Schaltschrank
 - website-cnc-halle.jpg                 eigene Halle mit Mitarbeiter
-- website-firmengebaeude.jpg            Firmengebäude Laucherthal
+- website-montage.jpg                   Monteur an der Montagelinie
 
-Die Creatives in creatives/ sind aus diesen Website-Fotos gebaut. Neue Fotos
-hier ablegen, in creatives/build.mjs eintragen und neu rendern.
+Die Creatives in creatives/ sind aus diesen Website-Fotos gebaut (anonym:
+nur Fotos ohne Firmenschriftzug). Neue Fotos hier ablegen, in
+creatives/build.mjs eintragen und neu rendern.

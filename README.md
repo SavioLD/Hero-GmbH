@@ -205,43 +205,41 @@ die Testnummer gehört nicht uns.
 | `og.jpg` | Zuschnitt daraus, 1200 × 630 | Vorschaubild beim Teilen |
 | `favicon.png`, `apple-touch-icon.png` | Website-Icon von hero-hpi.de | Browser-Tab, Homescreen |
 | `website-cnc-halle.jpg` | hero-hpi.de (`cnc-maschine.jpg`, eigene Halle mit Mitarbeiter), auf 2400 px verkleinert | Creative Variante 2 |
-| `website-firmengebaeude.jpg` | hero-hpi.de (`DSC01652_2.jpg`, Firmengebäude), auf 2400 px verkleinert | Creative Variante 3 |
+| `website-montage.jpg` | hero-hpi.de (`Fotolia_79517917_M.jpg`, Monteur an der Montagelinie) | Creative Variante 3 |
 
 Laut Impressum von hero-hpi.de stammen Teile der Website-Bilder von Fotolia.
-Das gilt für das Schaltschrank-Foto (Creative Variante 1, Titelbild); Halle
-und Gebäude sind eigene Fotos von HERO. Für die Creatives wurde – wie
-abgesprochen – das Bildmaterial der Website verwendet.
+Das gilt für das Schaltschrank-Foto (Variante 1) und das Montage-Foto
+(Variante 3); die Halle ist ein eigenes Foto von HERO. Für die Creatives wurde
+– wie abgesprochen – das Bildmaterial der Website verwendet.
 
 ## Meta-Creatives (Schritt 2)
 
-Stil angelehnt an den Fachkräfte Kompass (dunkler Grund, feine Kreislinien,
-Frage + Antwort in der Überschrift, Foto im Rahmen mit schwebenden Karten,
-Häkchen-Zeile, heller Button), in Farben und Schrift der Karriereseite.
+**Anonym im Stil des Fachkräfte Kompass:** Farben, Schrift und Bausteine wie
+auf der-fachkraefte-kompass.com (Nacht `#0F1B2D`, Hellblau `#7FA2F0`, Blau
+`#2B59C3`, Plus Jakarta Sans ExtraBold, Kreisbahnen mit Punkt, Frage + Antwort
+in der Überschrift, Foto mit versetztem Rahmen, dunkle „Treffer“-Karte, weiße
+Karte, Häkchen-Zeile, hellblauer Button). **Kein HERO-Logo, kein Firmenname**,
+nur Fotos von der HERO-Website, und zwar ohne Firmenschriftzug (das
+Gebäudefoto mit Fassadenschild ist deshalb raus).
+
 Jede Variante gibt einen eigenen Grund, sich zu bewerben:
 
 | Variante | Überschrift | Grund | Foto |
 |----------|-------------|-------|------|
-| `v1-projekte` | Nur Störungen beheben? Bei HERO bringst du ganze Anlagen zum Laufen. | eigene Projekte, fast freie Hand, bis zur Projektleitung | Schaltschrank |
-| `v2-zeit` | Urlaub wird ständig verschoben? Bei HERO kannst du fest damit planen. | flexible Arbeitszeiten, verlässlicher Urlaub | eigene Halle |
-| `v3-sicherheit` | Viel Einsatz, wenig zurück? Bei HERO zahlt sich deine Leistung aus. | leistungsgerechte Vergütung, sicherer Arbeitsplatz, seit 1987 | Firmengebäude |
+| `v1-projekte` | Nur Störungen beheben? Hier bringst du ganze Anlagen zum Laufen. | eigene Projekte, fast freie Hand, bis zur Projektleitung | Schaltschrank |
+| `v2-zeit` | Urlaub wird ständig verschoben? Hier kannst du fest damit planen. | flexible Arbeitszeiten, verlässlicher Urlaub | eigene Halle |
+| `v3-leistung` | Viel Einsatz, wenig zurück? Hier zahlt sich deine Leistung aus. | leistungsgerechte Vergütung, sicherer und moderner Arbeitsplatz | Montage |
 
-Je Variante drei Formate:
+Je Variante drei Formate (`creatives/creative-<variante>-<format>.png`):
 
-| Format | Größe | Datei-Endung | Hinweis |
-|--------|-------|--------------|---------|
-| Story / Reels | 1080 × 1920 (9:16) | `-9x16.png` | oben 250 px und unten 270 px ohne Text/Logo (Einblendungen von Meta) |
+| Format | Größe | Endung | Hinweis |
+|--------|-------|--------|---------|
+| Story / Reels | 1080 × 1920 (9:16) | `-9x16.png` | oben 250 px und unten 270 px ohne Text (Einblendungen von Meta) |
 | Feed-Post | 1080 × 1350 (4:5) | `-4x5.png` | |
 | Querformat | 1200 × 628 (1,91:1) | `-1200x628.png` | Feed quer, rechte Spalte, Audience Network |
 
-Facebook:
-- `creatives/facebook-profilbild-1080x1080.png`: Original-Logo unverändert
-  (nicht nachgebaut, nicht eingefärbt, Seitenverhältnis erhalten), mittig auf
-  Weiß, genug Rand für den runden Zuschnitt
-- `creatives/facebook-titelbild-1640x856.png`: alles Wichtige in der mittleren
-  Schutzzone 1092 × 616, unten rechts frei
-
-Anzeigentexte: `creatives/werbetexte.md` (3 Varianten, zu jedem Creative
-kombinierbar).
+Anzeigentexte: `creatives/werbetexte.md` (3 Varianten, ebenfalls anonym, zu
+jedem Creative kombinierbar).
 
 Neu rendern (Texte, Fotos, Ausschnitte stehen oben in der Datei):
 
@@ -249,8 +247,12 @@ Neu rendern (Texte, Fotos, Ausschnitte stehen oben in der Datei):
 node creatives/build.mjs
 ```
 
-Das Skript prüft dabei, dass alle Bilder geladen sind und kein Text aus dem
-Format ragt oder abgeschnitten wird.
+Das Skript prüft dabei, dass Bilder und Schrift geladen sind und kein Text aus
+dem Format ragt oder abgeschnitten wird.
+
+Facebook-Profilbild und -Titelbild (`creatives/facebook-*.png`) stammen noch
+aus der ersten Runde mit HERO-Logo (Auftrag Schritt 2) und werden vom Skript
+nicht mehr erzeugt.
 
 ## Noch zu prüfen
 
