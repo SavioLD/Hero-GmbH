@@ -15,6 +15,8 @@ Bereits vorhanden (für die Karriereseite, von hero-hpi.de):
 - website-schaltschrank-original.jpg    Techniker am Schaltschrank
 - website-cnc-halle.jpg                 eigene Halle mit Mitarbeiter
 - website-montage.jpg                   Monteur an der Montagelinie
+- website-automation.jpg                Automationsmodul mit Energieketten
+- website-maschine.jpg                  Maschine in Blau/Gelb
 
 Die Creatives in creatives/ sind aus diesen Website-Fotos gebaut (anonym:
 nur Fotos ohne Firmenschriftzug). Neue Fotos hier ablegen, in

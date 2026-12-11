@@ -47,11 +47,27 @@ Quelle für Aufgaben, Profil und Benefits ist die Stellenbeschreibung vom
 28.11.2026 (PDF). Firmenangaben (Gründung 1987, Leistungen, Adresse, Telefon,
 E-Mail, Impressum/Datenschutz) stammen von hero-hpi.de.
 
+Ergänzt aus dem **Kundengespräch (11.12.2026)**:
+
+- Aufgaben im Projektverlauf: Angebotsphase (prüfen, welche Basisprojekte
+  sich verwenden lassen, gemeinsames Angebot), Elektroplan, nach der
+  Bestellung Schaltschrank und Stahlbau (Eisen, Alu), Serviceeinsätze, wenn
+  beim Kunden etwas kaputt ist
+- Maschinen aus ganz unterschiedlichen Bereichen: Wärme, Reinigung,
+  Aufzüge, Textil; Fantasie ist erwünscht
+- **Muss schon selbst SPS programmiert haben, in der Praxis** (ganz wichtig)
+- **Muss flexibel sein**: Die Zeiteinteilung ist fremdbestimmt
+- Wohnort über ca. 20 km kann problematisch werden
+
+Deshalb wurde „flexible Arbeitszeiten“ aus dem PDF von der Seite und aus
+den Anzeigen genommen (Hero, Vertrauensleiste, Tag, Benefit, Meta-Beschreibung,
+JSON-LD). „Sichere Urlaubsplanung“ steht weiter im Benefit „Viel Abwechslung“.
+
 Bewusst **nicht** behauptet, weil weder im PDF noch auf der Website angegeben:
-Vollzeit, unbefristet, Gehaltsangaben, Schichtmodell, Reisetätigkeit.
+Vollzeit, unbefristet, Gehaltsangaben, Schichtmodell.
 
 Der Block **„Das setzen wir voraus"** in der Stellenkarte enthält exakt die
-drei Pflichtkriterien, die das Formular prüft – die Anzeige verlangt also
+vier Pflichtkriterien, die das Formular prüft – die Anzeige verlangt also
 nichts anderes als das Screening.
 
 ## Vorfilterung (Screening)
@@ -62,10 +78,14 @@ Pflichtfragen zuerst, damit ein K.-o. so früh wie möglich greift.
 | # | Feld | Frage | Kategorie | Erfüllt bei |
 |---|------|-------|-----------|-------------|
 | 1 | `ausbildung` | Abgeschlossene Ausbildung? | **Pflicht** | Ausbildung z. B. in Mechatronik, Elektrik, Elektronik, Elektromechanik |
-| 2 | `sps_awl` | SPS – auch in AWL? | **Pflicht** | SPS-Programmierung inkl. AWL (PDF: „AWL-Kenntnisse notwendig") |
-| 3 | `fuehrerschein` | Führerschein Klasse B? | **Pflicht** | Ja |
-| 4 | `sps_erfahrung` | Wie lange SPS-Programmierer? | optional | 3 Jahre oder länger (PDF: „idealerweise") |
-| 5 | `eplan` | Schaltpläne in EPLAN? | optional | liest **und** erstellt selbst |
+| 2 | `sps_praxis` | Im Job schon selbst SPS programmiert? | **Pflicht** | im Job selbst programmiert, **inklusive AWL** (Kundengespräch: „müssen selber programmiert haben“; PDF: „AWL-Kenntnisse notwendig“). Raus: ohne AWL, nur Ausbildung/Kurs, noch nicht selbst |
+| 3 | `flexibilitaet` | Steht beim Kunden eine Anlage, fährst du raus – auch kurzfristig. Passt das? | **Pflicht** | passt, flexibel (Kundengespräch: „man MUSS flexibel sein“) |
+| 4 | `fuehrerschein` | Führerschein Klasse B? | **Pflicht** | Ja |
+| 5 | `arbeitsweg` | Wie weit hast du es nach Laucherthal? | optional | bis 20 km (Kundengespräch: „über 20 km kann problematisch werden“) |
+
+Entfallen sind die beiden optionalen Fragen nach Jahren SPS-Erfahrung und
+EPLAN (Höchstzahl 5 Fragen). Beides steht weiter unter „Das bringst du
+außerdem mit“ und lässt sich im Telefonat klären.
 
 **Logik**
 
@@ -73,22 +93,22 @@ Pflichtfragen zuerst, damit ein K.-o. so früh wie möglich greift.
   Abschlusshinweis. Keine weiteren Schritte, **nichts geht an die Lead
   Table**, keine anderen Stellen.
 - **Optionale Frage nicht erfüllt** → Bewerber kommt normal weiter. Die
-  Antwort wird übertragen und als „nicht erfüllt" markiert – direkt am Wert
-  (`"1 bis 3 Jahre (nicht erfüllt)"`) und zusammengefasst im Feld
-  `nicht_erfuellt`.
+  Antwort wird übertragen und direkt am Wert als „nicht erfüllt" markiert
+  (`"20 bis 40 km (Wunschkriterium bis 20 km nicht erfüllt)"`).
 
 Konfiguration im `<script>` am Seitenende:
 
 ```js
 var QUESTIONS = [
-  { field:"ausbildung", label:"Ausbildung (Elektro/Mechatronik)", pflicht:true },
+  { field:"ausbildung", key:"Qualifikation", pflicht:true },
   …
 ];
 ```
 
 Eine Frage umstellen: `pflicht:true/false`. Welche Antwort als „erfüllt"
 gilt, steht am Radio-Input als `data-ok="1"`. Falls AWL als K.-o. zu streng
-filtert: bei `sps_awl` einfach `pflicht:false` setzen.
+filtert: bei `sps_praxis` auch Antwort B („im Job, aber ohne AWL“) mit
+`data-ok="1"` versehen – die Praxis bleibt dann Pflicht.
 
 Nicht abgefragt: Englisch und Soft Skills (stehen in der Stellenkarte, sind
 aber kein sinnvoller Klick-Filter). Nur berufsbezogene Kriterien – keine
@@ -117,8 +137,10 @@ Auto-Scroll), Weg von Frage 1 bis zur Bestätigung:
 | Galaxy S9+ | 320 × 658 | konstant | 0 | fix | ja |
 | iPhone 15 Pro Max | 430 × 739 | konstant | 0 | fix | ja |
 
-K.-o.-Abbruch bei jeder der drei Pflichtfragen ebenfalls geprüft: Hinweis
-erscheint, keine weiteren Schritte, 0 Webhook-Aufrufe, kein Sprung.
+K.-o.-Abbruch bei jeder der vier Pflichtfragen ebenfalls geprüft (bei der
+SPS-Frage alle drei Ausschluss-Antworten): Hinweis erscheint, keine weiteren
+Schritte, 0 Webhook-Aufrufe, kein Sprung. Stand: 11.12.2026 nach dem Umbau
+auf die neuen Fragen.
 
 ## Lead Table
 
@@ -150,10 +172,10 @@ abgefangen (Beispiel mit einem nicht erfüllten Wunschkriterium):
   "email": "max.mustermann@beispiel.de",
   "stelle": "Mechatroniker (m/w/d) für Automation, Anlagen- und Maschinenbau",
   "Qualifikation": "Abgeschlossene Ausbildung im Bereich Mechatronik, Elektrik, Elektronik oder Elektromechanik",
-  "SPS-Programmierung": "Inklusive AWL (z. B. Siemens oder Codesys)",
+  "SPS-Programmierung": "Im Job selbst programmiert, inklusive AWL",
+  "Flexibilität": "Flexibel, auch kurzfristige Serviceeinsätze passen",
   "Führerschein": "Klasse B vorhanden",
-  "Erfahrung": "1 bis 3 Jahre in der SPS-Programmierung (Wunschkriterium 3+ Jahre nicht erfüllt)",
-  "EPLAN": "Liest und erstellt Schaltpläne selbst",
+  "Arbeitsweg": "20 bis 40 km (Wunschkriterium bis 20 km nicht erfüllt)",
   "datenschutz": "Ja (Einwilligung mit Absenden, Art. 6 Abs. 1 lit. a DSGVO)",
   "quelle": "Karriere-Landingpage HERO",
   "seite": "https://saviold.github.io/Hero-GmbH/"
@@ -168,7 +190,7 @@ wörtlich an, in der Anrufliste und beim Kunden in der Lead Table. Technische
 Namen wie `sps_awl` erschienen dort als „Sps awl“ bzw. „SPS_awl“. Deshalb:
 
 - Feldnamen lesbar und kurz (höchstens drei Wörter): `Qualifikation`,
-  `SPS-Programmierung`, `Führerschein`, `Erfahrung`, `EPLAN`
+  `SPS-Programmierung`, `Flexibilität`, `Führerschein`, `Arbeitsweg`
 - Werte allein verständlich, ohne „: “ (der Kompass trennt Feld und Wert
   am Doppelpunkt) und nicht mit „Ja“/„Nein“ beginnend (sonst baut der
   Kompass daraus einen Satz)
@@ -183,10 +205,13 @@ Geprüft mit den Anzeige-Funktionen aus dem Kompass-Code (Anrufliste,
 |------|------|
 | Stelle | *(Stellentitel im Kompass)* |
 | Qualifikation | Abgeschlossene Ausbildung im Bereich Mechatronik, Elektrik, Elektronik oder Elektromechanik |
-| SPS-Programmierung | Inklusive AWL (z. B. Siemens oder Codesys) |
+| SPS-Programmierung | Im Job selbst programmiert, inklusive AWL |
+| Flexibilität | Flexibel, auch kurzfristige Serviceeinsätze passen |
 | Führerschein | Klasse B vorhanden |
-| Erfahrung | 1 bis 3 Jahre in der SPS-Programmierung (Wunschkriterium 3+ Jahre nicht erfüllt) |
-| EPLAN | Liest und erstellt Schaltpläne selbst |
+| Arbeitsweg | 20 bis 40 km (Wunschkriterium bis 20 km nicht erfüllt) |
+
+In der Anrufliste ordnet der Kompass `Arbeitsweg` unter „Standort“ ein, unter
+„Alle Formularangaben“ steht es als „Arbeitsweg“.
 
 Testeinträge (11.12.2026, noch mit den alten Feldnamen), beide vom Endpunkt
 mit `200 {"ok":true}` angenommen: „Testeintrag HERO-Karriereseite“ (über das
@@ -200,41 +225,51 @@ die Testnummer gehört nicht uns.
 | Datei | Quelle | verwendet für |
 |-------|--------|---------------|
 | `hero-logo.png` | hero-hpi.de (Original-Logo, unverändert) | Topbar, Hero, Footer, JSON-LD |
-| `website-schaltschrank-original.jpg` | hero-hpi.de (Techniker am Schaltschrank) | Original zum Hero-Foto |
+| `website-schaltschrank-original.jpg` | hero-hpi.de (`Fotolia_92709437_L.jpg`, Techniker am Schaltschrank) | Original zum Hero-Foto, Creative Variante 1 |
 | `hero.jpg` | Zuschnitt daraus, 1600 × 1200 | Hero-Hintergrund |
 | `og.jpg` | Zuschnitt daraus, 1200 × 630 | Vorschaubild beim Teilen |
 | `favicon.png`, `apple-touch-icon.png` | Website-Icon von hero-hpi.de | Browser-Tab, Homescreen |
-| `website-cnc-halle.jpg` | hero-hpi.de (`cnc-maschine.jpg`, eigene Halle mit Mitarbeiter), auf 2400 px verkleinert | Creative Variante 2 |
+| `website-cnc-halle.jpg` | hero-hpi.de (`cnc-maschine.jpg`, eigene Halle mit Mitarbeiter), auf 2400 px verkleinert | Creative Variante 2 (Collage) |
+| `website-automation.jpg` | hero-hpi.de (`Fotolia_55663873_M.jpg`, Automationsmodul mit Energieketten) | Creative Variante 2 (Collage) |
+| `website-maschine.jpg` | hero-hpi.de (`Fotolia_5018117_L.jpg`, Maschine in Blau/Gelb), auf 2000 px verkleinert | Creative Variante 2 (Collage) |
 | `website-montage.jpg` | hero-hpi.de (`Fotolia_79517917_M.jpg`, Monteur an der Montagelinie) | Creative Variante 3 |
 
 Laut Impressum von hero-hpi.de stammen Teile der Website-Bilder von Fotolia.
-Das gilt für das Schaltschrank-Foto (Variante 1) und das Montage-Foto
-(Variante 3); die Halle ist ein eigenes Foto von HERO. Für die Creatives wurde
-– wie abgesprochen – das Bildmaterial der Website verwendet.
+Das gilt für alle Fotos mit `Fotolia_` im Originalnamen (siehe Tabelle); die
+Halle ist ein eigenes Foto von HERO. Für die Creatives wurde – wie abgesprochen
+– das Bildmaterial der Website verwendet. Ob die Fotolia-Lizenz von HERO
+auch Werbeanzeigen abdeckt, klärt HERO. Nicht verwendet: das eigene Foto
+einer Roboterzelle (`dsc7044.jpg`), weil darauf Tabakdosen eines Kunden zu
+sehen sind (Meta-Werberichtlinien).
 
 ## Meta-Creatives (Schritt 2)
 
 **Anonym im Stil des Fachkräfte Kompass:** Farben, Schrift und Bausteine wie
 auf der-fachkraefte-kompass.com (Nacht `#0F1B2D`, Hellblau `#7FA2F0`, Blau
 `#2B59C3`, Plus Jakarta Sans ExtraBold, Kreisbahnen mit Punkt, Frage + Antwort
-in der Überschrift, Foto mit versetztem Rahmen, dunkle „Treffer“-Karte, weiße
-Karte, Häkchen-Zeile, hellblauer Button). **Kein HERO-Logo, kein Firmenname**,
-nur Fotos von der HERO-Website, und zwar ohne Firmenschriftzug (das
-Gebäudefoto mit Fassadenschild ist deshalb raus).
+in der Überschrift, dunkle Karten mit grünem Punkt, hellblauer Button).
+**Kein HERO-Logo, kein Firmenname**, nur Fotos von der HERO-Website, und zwar
+ohne Firmenschriftzug (das Gebäudefoto mit Fassadenschild ist deshalb raus).
 
-Jede Variante gibt einen eigenen Grund, sich zu bewerben:
+**Aufbau (Runde 3, nach dem Kundengespräch):** Bild zuerst – Foto bzw.
+Collage auf rund der Hälfte der Fläche, unten in Nachtblau auslaufend. Darauf
+je Variante ein eigenes Element, darunter Überschrift, drei Fakten, Button.
+Jede Variante gibt einen eigenen, konkreten Grund aus dem Kundengespräch:
 
-| Variante | Überschrift | Grund | Foto |
-|----------|-------------|-------|------|
-| `v1-projekte` | Zu schade für reine Fehlersuche? Hier programmierst und startest du ganze Anlagen. | eigene Projekte, fast freie Hand, bis zur Projektleitung | Schaltschrank |
-| `v2-zeit` | Urlaub wird ständig verschoben? Hier steht dein Urlaub fest. | flexible Arbeitszeiten, verlässlicher Urlaub | eigene Halle |
-| `v3-leistung` | Mehr leisten, gleich verdienen? Hier wird Leistung bezahlt. | leistungsgerechte Vergütung, sicherer und moderner Arbeitsplatz | Montage |
+| Variante | Überschrift | Element auf dem Bild | Fakten | Foto |
+|----------|-------------|----------------------|--------|------|
+| `v1-programmiert` | Schon selbst SPS programmiert? Dann bau bei uns ganze Anlagen. | Code-Karte „SPS-Check“ in Strukturiertem Text (`IF selbst_programmiert THEN bewerben := TRUE;`) | Eigene Programme · Fantasie erwünscht · Bis zur Projektleitung | Techniker am Schaltschrank |
+| `v2-abwechslung` | Heute Aufzug. Morgen Textilmaschine. | Karte „Viel Abwechslung – Keine Anlage wie die andere“ | Wärme · Reinigung · Aufzüge · Textil | Collage aus drei Fotos |
+| `v3-ganze-anlage` | Immer nur ein kleines Stück? Hier machst du die ganze Anlage. | Projektverlauf „Dein Projekt“: Angebot → Elektroplan → Schaltschrank → Programmierung → Inbetriebnahme → Service | Fast freie Hand · Leistungsgerechte Vergütung · Seit 1987 inhabergeführt | Monteur an der Montagelinie |
+
+Nicht mehr beworben: flexible Arbeitszeiten und fest planbarer Urlaub
+(Zeiteinteilung richtet sich laut Kundengespräch nach Kunden und Service).
 
 Je Variante drei Formate (`creatives/creative-<variante>-<format>.png`):
 
 | Format | Größe | Endung | Hinweis |
 |--------|-------|--------|---------|
-| Story / Reels | 1080 × 1920 (9:16) | `-9x16.png` | oben 250 px und unten 270 px ohne Text (Einblendungen von Meta) |
+| Story / Reels | 1080 × 1920 (9:16) | `-9x16.png` | Text nur zwischen y 250 und y 1650 (Einblendungen von Meta), das Foto darf bis oben laufen |
 | Feed-Post | 1080 × 1350 (4:5) | `-4x5.png` | |
 | Querformat | 1200 × 628 (1,91:1) | `-1200x628.png` | Feed quer, rechte Spalte, Audience Network |
 
