@@ -120,19 +120,21 @@ erscheint, keine weiteren Schritte, 0 Webhook-Aufrufe, kein Sprung.
 
 ## Lead Table
 
-> **Offen:** Die Webhook-URL der Kachel ist noch nicht eingetragen.
-> In `index.html` ganz oben im `<script>`:
->
-> ```js
-> var WEBHOOK_URL = "";   // hier die Generic-Webhook-URL der Kachel
-> ```
->
-> Solange das Feld leer ist, wird **nichts** gesendet; der Bewerber sieht im
-> letzten Schritt einen Fehlerhinweis mit `info@hero-hpi.de`.
+Eingang über den **Ländle Kompass**:
+`https://recruiting.laendle-digital.com/api/eingang/ek_7of8…` (vollständig in
+`index.html` unter `WEBHOOK_URL`). Der Kompass legt die Bewerbung in die
+Anrufliste und gibt sie nach dem Telefonat an die Lead Table weiter.
 
 Gesendet wird **nur** bei vollständiger, qualifizierter Bewerbung, als JSON
-(`POST`, `Content-Type: application/json`). Bei einem CORS-Problem folgt ein
-zweiter Versuch als `no-cors`/`text/plain`.
+(`POST`, `Content-Type: application/json`). Der Endpunkt erlaubt CORS für
+alle Origins (geprüft per Preflight) und verlangt Vor- und Nachname
+getrennt (leerer Payload → `"Bitte Vor- und Nachnamen angeben."`).
+
+Fehlerverhalten:
+- Server antwortet mit Fehler (4xx/5xx) → Bewerber sieht den Hinweis mit
+  `info@hero-hpi.de`, es wird **nicht** erneut gesendet (keine Dubletten).
+- Gar keine Antwort lesbar (Netz/CORS) → genau ein zweiter Versuch als
+  `no-cors`/`text/plain`.
 
 Payload – **jedes Feld genau einmal**, Vor- und Nachname getrennt, **kein**
 kombiniertes `name`/`fullname`/`vollstaendiger_name`. So im Browser
@@ -151,7 +153,7 @@ abgefangen (Testeintrag):
   "sps_erfahrung": "1 bis 3 Jahre (nicht erfüllt)",
   "eplan": "Liest und erstellt Schaltpläne in EPLAN",
   "nicht_erfuellt": "3+ Jahre SPS-Berufserfahrung",
-  "datum": "09.12.2026",
+  "datum": "11.12.2026",
   "datenschutz": "Ja (Einwilligung mit Absenden, Art. 6 Abs. 1 lit. a DSGVO)",
   "quelle": "Karriere-Landingpage HERO",
   "seite": "https://saviold.github.io/Hero-GmbH/"
@@ -160,8 +162,16 @@ abgefangen (Testeintrag):
 
 Die Feldnamen folgen der Konvention der bestehenden Lead-Table-Anbindungen
 derselben Agentur (`vorname`, `nachname`, `telefon`, `email` als
-Standardfelder, alles Weitere als Zusatzfelder). Sobald die Kachel-URL da
-ist: Feldnamen gegen die Kachel prüfen und einen Testeintrag senden.
+Standardfelder, alles Weitere als Zusatzfelder).
+
+Testeinträge (11.12.2026), beide vom Endpunkt mit `200 {"ok":true}` angenommen:
+- „Testeintrag HERO-Karriereseite“ – über das Formular im Browser abgeschickt
+  (genau ein Request)
+- „Testeintrag HERO-Kontrolle“ – derselbe Payload direkt per `curl`
+
+Beide mit Tel. `0151 23456789` und `test@beispiel.de`. Im Kompass bzw. in der
+Lead Table prüfen, dass Name, Telefon und E-Mail je einmal im richtigen Feld
+stehen, danach beide Einträge löschen.
 
 ## Bildmaterial
 
@@ -179,8 +189,6 @@ das in `bilder/` hochgeladen wird.
 
 ## Noch zu prüfen
 
-- **Webhook-URL** der Lead-Table-Kachel eintragen (siehe oben)
-- **GitHub Pages** aktivieren (siehe oben)
 - Impressum- und Datenschutz-Links zeigen auf hero-hpi.de. Diese Seiten
   listen in der Seitenleiste auch andere Stellen – rechtlich ist die
   Verlinkung aber nötig.
