@@ -1,85 +1,87 @@
 # Anzeigentexte Meta · Mechatroniker (m/w/d) · Raum Sigmaringen
 
-Anonym wie die Creatives: kein Firmenname, Ort nur als „Raum Sigmaringen“
-bzw. Orte im Umkreis. Drei Varianten mit unterschiedlichem Ansatz, jede passt
-zu jedem Creative, keine nimmt Bezug auf ein Bild. Alle Aussagen stehen so in
-der Stellenbeschreibung (PDF) oder kommen aus dem Kundengespräch vom
-11.12.2026. Die erste Zeile ist der Hook (Meta zeigt rund 125 Zeichen vor
-„Mehr anzeigen“).
+Anonym wie die Creatives: kein Firmenname, Ort nur als „Raum Sigmaringen“.
+Runde 4: **Stelle und Vorteile im Fokus.** Jeder Text nennt die Stelle in
+der ersten Zeile und stellt die Vorteile nach vorn. Drei Varianten mit
+unterschiedlichem Ansatz, jede passt zu jedem Creative, keine nimmt Bezug auf
+ein Bild. Alle Vorteile stehen so in der Stellenbeschreibung (PDF) oder
+kommen aus dem Kundengespräch vom 11.12.2026. Die erste Zeile ist der Hook
+(Meta zeigt rund 125 Zeichen vor „Mehr anzeigen“).
 
-- **Variante 1**: Insider-Frage als Filter („Schon selbst SPS programmiert?“).
-  Spricht genau die an, die das Pflichtkriterium erfüllen, und gibt ihnen
-  den Stolz-Grund: eigene Programme statt nur Fehlersuche.
-- **Variante 2**: Abwechslung, konkret als Woche und Projektverlauf erzählt
-  (Angebot → Elektroplan → Schaltschrank → Programm → Service; Wärme,
-  Reinigung, Aufzüge, Textil).
-- **Variante 3**: Klartext. Sagt vorher, was nicht jeder will
-  (kurzfristige Serviceeinsätze, Praxis-Pflicht), und baut damit Vertrauen
-  auf. Filtert unpassende Bewerber schon vor dem Klick. Mit Orten im Umkreis
-  bis ca. 20 km.
+- **Variante 1**: Klassisch und direkt: „Mechatroniker gesucht“ plus die
+  komplette Vorteils-Liste
+- **Variante 2**: Wertschätzung: „Bekommst du, was du verdienst?“, danach
+  die Vorteile als Antwort
+- **Variante 3**: Tempo: neuer Job in 60 Sekunden, Vorteile kurz, dann die
+  drei Schritte
 
-Nicht mehr enthalten: flexible Arbeitszeiten und fest planbarer Urlaub
-(Zeiteinteilung richtet sich laut Kundengespräch nach Kunden und Service).
+Nicht enthalten: flexible Arbeitszeiten, Gehaltszahlen, Vollzeit,
+unbefristet (nicht belegt bzw. laut Kundengespräch nicht zutreffend).
 
 ```
 VARIANTE 1
 Primärtext:
-Ehrliche Frage an alle Mechatroniker: Hast du schon selbst SPS programmiert? Nicht in der Berufsschule, sondern im Job. 🔧
+🔧 Mechatroniker (m/w/d) gesucht – mit leistungsgerechter Vergütung und sicherem Arbeitsplatz im Raum Sigmaringen!
 
-Dann bist du für reine Fehlersuche zu schade. Bei uns schreibst du die Programme selbst (Siemens/Codesys, auch AWL) und bringst die Anlage beim Kunden zum Laufen.
-
-✅ Eigene Programme statt nur Fehlersuche
-✅ Fantasie erwünscht: Deine Ideen fließen in die Lösung ein
+Das bekommst du bei uns:
+✅ Leistungsgerechte Vergütung: Was du leistest, zahlt sich aus
+✅ Sicherer Arbeitsplatz in einem inhabergeführten Betrieb seit 1987
 ✅ Fast freie Hand und Perspektive bis zur Projektleitung
-✅ Leistungsgerechte Vergütung in einem inhabergeführten Betrieb, seit 1987
+✅ Viel Abwechslung: Maschinen aus Wärme, Reinigung, Aufzüge und Textil
+✅ Sichere Urlaubsplanung
+✅ Kaffee, Tee und frisches Obst gratis
 
-📍 Raum Sigmaringen
-👉 Bewerbung in 60 Sekunden: 5 kurze Fragen, kein Lebenslauf.
+Das bringst du mit: eine abgeschlossene Ausbildung (z. B. Mechatronik oder Elektrik) und Praxis in der SPS-Programmierung.
+
+👉 Jetzt in 60 Sekunden bewerben – ohne Lebenslauf, ohne Anschreiben.
 Überschrift:
-Schon selbst SPS programmiert?
+Mechatroniker (m/w/d) gesucht
 Beschreibung:
-Mechatroniker (m/w/d) · Raum Sigmaringen
+Leistungsgerechte Vergütung · sicherer Job
 
 VARIANTE 2
 Primärtext:
-Montag Angebot. Mittwoch Schaltschrank. Freitag Serviceeinsatz beim Kunden. Und nächste Woche eine ganz andere Maschine. ⚙️
+Mechatroniker, Hand aufs Herz: Bekommst du für deine Leistung, was du verdienst? 💶
 
-So abwechslungsreich kann dein Job als Mechatroniker sein. Bei uns begleitest du jedes Projekt komplett:
+Bei uns zählt, was du kannst. Als Mechatroniker (m/w/d) für Automation, Anlagen- und Maschinenbau bekommst du:
 
-1️⃣ Angebot: prüfen, welche Basisprojekte passen
-2️⃣ Elektroplan in EPLAN
-3️⃣ Schaltschrank und Stahlbau
-4️⃣ SPS-Programm schreiben und in Betrieb nehmen
-5️⃣ Service, wenn beim Kunden etwas steht
+💶 Eine Vergütung, die zu deiner Leistung passt
+🛡️ Einen sicheren Arbeitsplatz, inhabergeführt seit 1987
+🚀 Fast freie Hand und den Weg bis zur Projektleitung
+🔀 Jede Anlage anders: Wärme, Reinigung, Aufzüge, Textil
+☕ Kaffee, Tee und frisches Obst aufs Haus
 
-Wärme, Reinigung, Aufzüge, Textil: Keine Anlage ist wie die andere.
+📍 Raum Sigmaringen: kurze Wege statt langer Pendelei.
 
-📍 Raum Sigmaringen
-👉 In 60 Sekunden bewerben, ganz ohne Lebenslauf.
+👉 Bewerbung in 60 Sekunden: 5 kurze Fragen, kein Lebenslauf.
 Überschrift:
-Keine Woche wie die andere
+Leistung, die sich auszahlt
 Beschreibung:
-Mechatroniker (m/w/d) · vom Angebot bis zum Service
+Mechatroniker (m/w/d) · Raum Sigmaringen
 
 VARIANTE 3
 Primärtext:
-Wir sagen dir lieber vorher, worauf du dich einlässt. Diese Stelle ist nichts für jeden. 👇
+Neuer Job als Mechatroniker (m/w/d)? Das dauert bei uns 60 Sekunden. ⏱️
 
-❗ Steht beim Kunden eine Anlage, fährst du raus, auch mal kurzfristig. Deine Zeit teilen oft Projekte und Kunden ein.
-❗ Du hast schon selbst SPS programmiert. Im Job, nicht nur in der Ausbildung.
-❗ Du bringst Fantasie mit, denn Lösungen von der Stange gibt es bei uns selten.
+Kein Lebenslauf, kein Anschreiben. Nur 5 kurze Fragen – und wir melden uns persönlich bei dir.
 
-Dafür bekommst du:
-✅ Ganze Projekte vom Angebot bis zur Inbetriebnahme statt nur ein kleines Stück
-✅ Fast freie Hand und Perspektive bis zur Projektleitung
-✅ Leistungsgerechte Vergütung und einen sicheren Arbeitsplatz, inhabergeführt seit 1987
-✅ Kurze Wege für alle aus Sigmaringen, Mengen, Scheer, Bingen und Umgebung
+Was dich erwartet:
+⭐ Leistungsgerechte Vergütung
+⭐ Sicherer Arbeitsplatz, inhabergeführt seit 1987
+⭐ Verantwortung mit fast freier Hand – bis zur Projektleitung
+⭐ Viel Abwechslung statt immer derselben Anlage
+⭐ Sichere Urlaubsplanung
 
-Klingt nach dir? 👉 Bewerbung in 60 Sekunden: 5 kurze Fragen, kein Lebenslauf.
+So einfach geht's:
+1️⃣ Auf „Jetzt bewerben“ tippen
+2️⃣ 5 kurze Fragen beantworten
+3️⃣ Wir melden uns persönlich bei dir
+
+📍 Raum Sigmaringen
 Überschrift:
-Ehrlich: nichts für jeden.
+In 60 Sek. zum neuen Job
 Beschreibung:
-Mechatroniker (m/w/d) · Raum Sigmaringen
+Mechatroniker (m/w/d) · ohne Lebenslauf
 ```
 
 ## Targeting-Hinweis

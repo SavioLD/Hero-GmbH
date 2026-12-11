@@ -251,19 +251,23 @@ in der Überschrift, dunkle Karten mit grünem Punkt, hellblauer Button).
 **Kein HERO-Logo, kein Firmenname**, nur Fotos von der HERO-Website, und zwar
 ohne Firmenschriftzug (das Gebäudefoto mit Fassadenschild ist deshalb raus).
 
-**Aufbau (Runde 3, nach dem Kundengespräch):** Bild zuerst – Foto bzw.
-Collage auf rund der Hälfte der Fläche, unten in Nachtblau auslaufend. Darauf
-je Variante ein eigenes Element, darunter Überschrift, drei Fakten, Button.
-Jede Variante gibt einen eigenen, konkreten Grund aus dem Kundengespräch:
+**Aufbau (Runde 4): Stelle und Vorteile im Fokus.** Foto oben (läuft in
+Nachtblau aus, Karte „Neue Stelle · Raum Sigmaringen“), darunter „Wir suchen
+dich“, der Stellentitel **Mechatroniker** groß mit „(m/w/d) für Automation,
+Anlagen- & Maschinenbau“, das Versprechen der Variante in Hellblau, vier
+Vorteils-Kacheln mit Icon (die erste hervorgehoben) und der weiße Button
+„Jetzt in 60 Sek. bewerben“.
 
-| Variante | Überschrift | Element auf dem Bild | Fakten | Foto |
-|----------|-------------|----------------------|--------|------|
-| `v1-programmiert` | Schon selbst SPS programmiert? Dann bau bei uns ganze Anlagen. | Code-Karte „SPS-Check“ in Strukturiertem Text (`IF selbst_programmiert THEN bewerben := TRUE;`) | Eigene Programme · Fantasie erwünscht · Bis zur Projektleitung | Techniker am Schaltschrank |
-| `v2-abwechslung` | Heute Aufzug. Morgen Textilmaschine. | Karte „Viel Abwechslung – Keine Anlage wie die andere“ | Wärme · Reinigung · Aufzüge · Textil | Collage aus drei Fotos |
-| `v3-ganze-anlage` | Immer nur ein kleines Stück? Hier machst du die ganze Anlage. | Projektverlauf „Dein Projekt“: Angebot → Elektroplan → Schaltschrank → Programmierung → Inbetriebnahme → Service | Fast freie Hand · Leistungsgerechte Vergütung · Seit 1987 inhabergeführt | Monteur an der Montagelinie |
+| Variante | Versprechen | Vorteils-Kacheln (erste = Leit-Vorteil) | Foto |
+|----------|-------------|------------------------------------------|------|
+| `v1-verguetung` | Leistung, die sich auszahlt. | **Leistungsgerechte Vergütung** · Sicherer Arbeitsplatz · Sichere Urlaubsplanung · Kaffee, Tee & Obst | Techniker am Schaltschrank |
+| `v2-perspektive` | Freie Hand. Echte Perspektive. | **Bis zur Projektleitung** · Fast freie Hand · Viel Abwechslung · Leistungsgerechte Vergütung | Collage aus drei Fotos |
+| `v3-sicherheit` | Sicherer Job. Kurze Wege. | **Sicherer Arbeitsplatz** · Kurze Wege · Leistungsgerechte Vergütung · Engagiertes Team | Monteur an der Montagelinie |
 
-Nicht mehr beworben: flexible Arbeitszeiten und fest planbarer Urlaub
-(Zeiteinteilung richtet sich laut Kundengespräch nach Kunden und Service).
+Alle Vorteile stehen so in der Stellenbeschreibung oder kommen aus dem
+Kundengespräch. Nicht beworben: flexible Arbeitszeiten (Zeiteinteilung
+richtet sich laut Kundengespräch nach Kunden und Service), Gehaltszahlen,
+Vollzeit, unbefristet.
 
 Je Variante drei Formate (`creatives/creative-<variante>-<format>.png`):
 
