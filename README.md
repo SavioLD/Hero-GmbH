@@ -12,7 +12,9 @@ Bewerbung (Vorfilterung) → FAQ → Footer, plus Sticky-CTA auf dem Handy.
 ## Inhalt
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt)
-- `bilder/` – Logo, Hero-Foto, Favicon, Teaser-Bild (alles von hero-hpi.de)
+- `bilder/` – Logo, Fotos, Favicon, Teaser-Bild (alles von hero-hpi.de)
+- `creatives/` – Meta-Creatives, Facebook-Profil- und Titelbild, Anzeigentexte
+  und der Generator dazu (`build.mjs`)
 - `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
 
 ## Live schalten (GitHub Pages)
@@ -202,10 +204,53 @@ die Testnummer gehört nicht uns.
 | `hero.jpg` | Zuschnitt daraus, 1600 × 1200 | Hero-Hintergrund |
 | `og.jpg` | Zuschnitt daraus, 1200 × 630 | Vorschaubild beim Teilen |
 | `favicon.png`, `apple-touch-icon.png` | Website-Icon von hero-hpi.de | Browser-Tab, Homescreen |
+| `website-cnc-halle.jpg` | hero-hpi.de (`cnc-maschine.jpg`, eigene Halle mit Mitarbeiter), auf 2400 px verkleinert | Creative Variante 2 |
+| `website-firmengebaeude.jpg` | hero-hpi.de (`DSC01652_2.jpg`, Firmengebäude), auf 2400 px verkleinert | Creative Variante 3 |
 
 Laut Impressum von hero-hpi.de stammen Teile der Website-Bilder von Fotolia.
-Für die Meta-Ads (Schritt 2) wird ausschließlich das Bildmaterial verwendet,
-das in `bilder/` hochgeladen wird.
+Das gilt für das Schaltschrank-Foto (Creative Variante 1, Titelbild); Halle
+und Gebäude sind eigene Fotos von HERO. Für die Creatives wurde – wie
+abgesprochen – das Bildmaterial der Website verwendet.
+
+## Meta-Creatives (Schritt 2)
+
+Stil angelehnt an den Fachkräfte Kompass (dunkler Grund, feine Kreislinien,
+Frage + Antwort in der Überschrift, Foto im Rahmen mit schwebenden Karten,
+Häkchen-Zeile, heller Button), in Farben und Schrift der Karriereseite.
+Jede Variante gibt einen eigenen Grund, sich zu bewerben:
+
+| Variante | Überschrift | Grund | Foto |
+|----------|-------------|-------|------|
+| `v1-projekte` | Nur Störungen beheben? Bei HERO bringst du ganze Anlagen zum Laufen. | eigene Projekte, fast freie Hand, bis zur Projektleitung | Schaltschrank |
+| `v2-zeit` | Urlaub wird ständig verschoben? Bei HERO kannst du fest damit planen. | flexible Arbeitszeiten, verlässlicher Urlaub | eigene Halle |
+| `v3-sicherheit` | Viel Einsatz, wenig zurück? Bei HERO zahlt sich deine Leistung aus. | leistungsgerechte Vergütung, sicherer Arbeitsplatz, seit 1987 | Firmengebäude |
+
+Je Variante drei Formate:
+
+| Format | Größe | Datei-Endung | Hinweis |
+|--------|-------|--------------|---------|
+| Story / Reels | 1080 × 1920 (9:16) | `-9x16.png` | oben 250 px und unten 270 px ohne Text/Logo (Einblendungen von Meta) |
+| Feed-Post | 1080 × 1350 (4:5) | `-4x5.png` | |
+| Querformat | 1200 × 628 (1,91:1) | `-1200x628.png` | Feed quer, rechte Spalte, Audience Network |
+
+Facebook:
+- `creatives/facebook-profilbild-1080x1080.png`: Original-Logo unverändert
+  (nicht nachgebaut, nicht eingefärbt, Seitenverhältnis erhalten), mittig auf
+  Weiß, genug Rand für den runden Zuschnitt
+- `creatives/facebook-titelbild-1640x856.png`: alles Wichtige in der mittleren
+  Schutzzone 1092 × 616, unten rechts frei
+
+Anzeigentexte: `creatives/werbetexte.md` (3 Varianten, zu jedem Creative
+kombinierbar).
+
+Neu rendern (Texte, Fotos, Ausschnitte stehen oben in der Datei):
+
+```bash
+node creatives/build.mjs
+```
+
+Das Skript prüft dabei, dass alle Bilder geladen sind und kein Text aus dem
+Format ragt oder abgeschnitten wird.
 
 ## Noch zu prüfen
 

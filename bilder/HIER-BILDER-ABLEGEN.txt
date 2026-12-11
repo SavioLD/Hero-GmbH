@@ -2,7 +2,7 @@ BILDMATERIAL FÜR DIE META-ADS (Schritt 2)
 =========================================
 
 Fotos für die Creatives einfach in diesen Ordner (bilder/) hochladen.
-Die Creatives werden ausschließlich aus dem Material in diesem Ordner gebaut.
+Die Creatives werden aus dem Material in diesem Ordner gebaut.
 
 Ideal:
 - Echte Fotos aus dem Betrieb: Schaltschrankbau, SPS/Steuerung, Montage,
@@ -13,3 +13,8 @@ Ideal:
 Bereits vorhanden (für die Karriereseite, von hero-hpi.de):
 - hero-logo.png                         Original-Logo
 - website-schaltschrank-original.jpg    Techniker am Schaltschrank
+- website-cnc-halle.jpg                 eigene Halle mit Mitarbeiter
+- website-firmengebaeude.jpg            Firmengebäude Laucherthal
+
+Die Creatives in creatives/ sind aus diesen Website-Fotos gebaut. Neue Fotos
+hier ablegen, in creatives/build.mjs eintragen und neu rendern.
