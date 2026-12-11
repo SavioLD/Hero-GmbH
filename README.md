@@ -226,9 +226,9 @@ Jede Variante gibt einen eigenen Grund, sich zu bewerben:
 
 | Variante | Überschrift | Grund | Foto |
 |----------|-------------|-------|------|
-| `v1-projekte` | Nur Störungen beheben? Hier bringst du ganze Anlagen zum Laufen. | eigene Projekte, fast freie Hand, bis zur Projektleitung | Schaltschrank |
-| `v2-zeit` | Urlaub wird ständig verschoben? Hier kannst du fest damit planen. | flexible Arbeitszeiten, verlässlicher Urlaub | eigene Halle |
-| `v3-leistung` | Viel Einsatz, wenig zurück? Hier zahlt sich deine Leistung aus. | leistungsgerechte Vergütung, sicherer und moderner Arbeitsplatz | Montage |
+| `v1-projekte` | Zu schade für reine Fehlersuche? Hier programmierst und startest du ganze Anlagen. | eigene Projekte, fast freie Hand, bis zur Projektleitung | Schaltschrank |
+| `v2-zeit` | Urlaub wird ständig verschoben? Hier steht dein Urlaub fest. | flexible Arbeitszeiten, verlässlicher Urlaub | eigene Halle |
+| `v3-leistung` | Mehr leisten, gleich verdienen? Hier wird Leistung bezahlt. | leistungsgerechte Vergütung, sicherer und moderner Arbeitsplatz | Montage |
 
 Je Variante drei Formate (`creatives/creative-<variante>-<format>.png`):
 

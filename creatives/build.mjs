@@ -63,8 +63,8 @@ const MOTIVE = [
     key: 'v1-projekte',
     foto: 'bilder/website-schaltschrank-original.jpg',
     pos:  { story: '72% 40%', post: '70% 38%', quer: '68% 40%' },
-    frage: 'Nur Störungen beheben?',
-    antwort: 'Hier bringst du ganze Anlagen zum Laufen.',
+    frage: 'Zu schade für reine Fehlersuche?',
+    antwort: 'Hier programmierst und startest du ganze Anlagen.',
     checks: ['Eigene Projekte', 'Fast freie Hand', 'Bis zur Projektleitung'],
     chip: { lbl: 'Dein nächstes Projekt', val: 'Sondermaschine · SPS · EPLAN' }
   },
@@ -73,24 +73,24 @@ const MOTIVE = [
     foto: 'bilder/website-cnc-halle.jpg',
     pos:  { story: '43% 45%', post: '42% 45%', quer: '42% 45%' },
     frage: 'Urlaub wird ständig verschoben?',
-    antwort: 'Hier kannst du fest damit planen.',
-    checks: ['Flexible Arbeitszeiten', 'Verlässlicher Urlaub', 'Kaffee & Obst gratis'],
+    antwort: 'Hier steht dein Urlaub fest.',
+    checks: ['Flexible Arbeitszeiten', 'Fest planbarer Urlaub', 'Kaffee & Obst gratis'],
     chip: { lbl: 'Neuer Treffer', val: 'Mechatroniker · Raum Sigmaringen' }
   },
   {
     key: 'v3-leistung',
     foto: 'bilder/website-montage.jpg',
     pos:  { story: '30% 22%', post: '30% 22%', quer: '34% 20%' },
-    frage: 'Viel Einsatz, wenig zurück?',
-    antwort: 'Hier zahlt sich deine Leistung aus.',
+    frage: 'Mehr leisten, gleich verdienen?',
+    antwort: 'Hier wird Leistung bezahlt.',
     checks: ['Leistungsgerechte Vergütung', 'Sicherer Arbeitsplatz', 'Moderner Arbeitsplatz'],
-    chip: { lbl: 'Inhabergeführt seit 1987', val: 'Erfolgreich & zukunftsorientiert' }
+    chip: { lbl: 'Seit 1987', val: 'Inhabergeführt & zukunftsorientiert' }
   }
 ];
 for (const m of MOTIVE) if (!existsSync(join(ROOT, m.foto))) throw new Error('Foto fehlt: ' + m.foto);
 
 const KARTE = { titel: 'In 60 Sekunden beworben', text: '5 kurze Fragen · ohne Lebenslauf' };
-const EYEBROW = 'Mechatroniker (m/w/d) gesucht';
+const EYEBROW = 'Mechatroniker (m/w/d) · Raum Sigmaringen';
 const CTA = 'Jetzt in 60 Sek. bewerben';
 
 /* ---------- CSS ---------- */
