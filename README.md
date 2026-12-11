@@ -138,7 +138,7 @@ Fehlerverhalten:
 
 Payload – **jedes Feld genau einmal**, Vor- und Nachname getrennt, **kein**
 kombiniertes `name`/`fullname`/`vollstaendiger_name`. So im Browser
-abgefangen (Testeintrag):
+abgefangen (Beispiel mit einem nicht erfüllten Wunschkriterium):
 
 ```json
 {
@@ -147,31 +147,51 @@ abgefangen (Testeintrag):
   "telefon": "0151 23456789",
   "email": "max.mustermann@beispiel.de",
   "stelle": "Mechatroniker (m/w/d) für Automation, Anlagen- und Maschinenbau",
-  "ausbildung": "Abgeschlossene Ausbildung im Bereich Mechatronik, Elektrik, Elektronik oder Elektromechanik",
-  "sps_awl": "SPS-Programmierung inklusive AWL (z. B. Siemens/Codesys)",
-  "fuehrerschein": "Führerschein Klasse B vorhanden",
-  "sps_erfahrung": "1 bis 3 Jahre (nicht erfüllt)",
-  "eplan": "Liest und erstellt Schaltpläne in EPLAN",
-  "nicht_erfuellt": "3+ Jahre SPS-Berufserfahrung",
-  "datum": "11.12.2026",
+  "Qualifikation": "Abgeschlossene Ausbildung im Bereich Mechatronik, Elektrik, Elektronik oder Elektromechanik",
+  "SPS-Programmierung": "Inklusive AWL (z. B. Siemens oder Codesys)",
+  "Führerschein": "Klasse B vorhanden",
+  "Erfahrung": "1 bis 3 Jahre in der SPS-Programmierung (Wunschkriterium 3+ Jahre nicht erfüllt)",
+  "EPLAN": "Liest und erstellt Schaltpläne selbst",
   "datenschutz": "Ja (Einwilligung mit Absenden, Art. 6 Abs. 1 lit. a DSGVO)",
   "quelle": "Karriere-Landingpage HERO",
   "seite": "https://saviold.github.io/Hero-GmbH/"
 }
 ```
 
-Die Feldnamen folgen der Konvention der bestehenden Lead-Table-Anbindungen
-derselben Agentur (`vorname`, `nachname`, `telefon`, `email` als
-Standardfelder, alles Weitere als Zusatzfelder).
+**Warum die Antwortfelder so heißen:** Der Kompass übernimmt `vorname`,
+`nachname`, `telefon`, `email` und `datenschutz` in seine eigenen Felder und
+übergeht `quelle`, `seite` und `stelle` (die Stelle kommt aus dem Kompass).
+Jedes weitere Feld zeigt er mit dem Feldnamen als Beschriftung und dem Wert
+wörtlich an, in der Anrufliste und beim Kunden in der Lead Table. Technische
+Namen wie `sps_awl` erschienen dort als „Sps awl“ bzw. „SPS_awl“. Deshalb:
 
-Testeinträge (11.12.2026), beide vom Endpunkt mit `200 {"ok":true}` angenommen:
-- „Testeintrag HERO-Karriereseite“ – über das Formular im Browser abgeschickt
-  (genau ein Request)
-- „Testeintrag HERO-Kontrolle“ – derselbe Payload direkt per `curl`
+- Feldnamen lesbar und kurz (höchstens drei Wörter): `Qualifikation`,
+  `SPS-Programmierung`, `Führerschein`, `Erfahrung`, `EPLAN`
+- Werte allein verständlich, ohne „: “ (der Kompass trennt Feld und Wert
+  am Doppelpunkt) und nicht mit „Ja“/„Nein“ beginnend (sonst baut der
+  Kompass daraus einen Satz)
+- nicht erfülltes Wunschkriterium direkt am Wert:
+  „(Wunschkriterium … nicht erfüllt)“, kein eigenes Sammelfeld
+- kein `datum`: Den Eingang datiert der Kompass selbst.
 
-Beide mit Tel. `0151 23456789` und `test@beispiel.de`. Im Kompass bzw. in der
-Lead Table prüfen, dass Name, Telefon und E-Mail je einmal im richtigen Feld
-stehen, danach beide Einträge löschen.
+Geprüft mit den Anzeige-Funktionen aus dem Kompass-Code (Anrufliste,
+„Alle Formularangaben“, Weitergabe an die Lead Table):
+
+| Feld | Wert |
+|------|------|
+| Stelle | *(Stellentitel im Kompass)* |
+| Qualifikation | Abgeschlossene Ausbildung im Bereich Mechatronik, Elektrik, Elektronik oder Elektromechanik |
+| SPS-Programmierung | Inklusive AWL (z. B. Siemens oder Codesys) |
+| Führerschein | Klasse B vorhanden |
+| Erfahrung | 1 bis 3 Jahre in der SPS-Programmierung (Wunschkriterium 3+ Jahre nicht erfüllt) |
+| EPLAN | Liest und erstellt Schaltpläne selbst |
+
+Testeinträge (11.12.2026, noch mit den alten Feldnamen), beide vom Endpunkt
+mit `200 {"ok":true}` angenommen: „Testeintrag HERO-Karriereseite“ (über das
+Formular) und „Testeintrag HERO-Kontrolle“ (direkt per `curl`). Name, Telefon
+und E-Mail kamen laut Kompass je einmal im richtigen Feld an. Beide Einträge
+löschen: Der Kompass schreibt neue Bewerber automatisch per WhatsApp an, und
+die Testnummer gehört nicht uns.
 
 ## Bildmaterial
 
